@@ -52,6 +52,8 @@ DOCUMENT_TYPES = {
     },
 }
 
+from app.core.settings.config import settings as app_settings
+
 COMPANY_NAME      = "K.I.T. Solutions"
 COMPANY_SUBTITLE  = "Kuhrau InformationsTechnik"
 COMPANY_OWNER     = "Joshua Phu Kuhrau"
@@ -65,9 +67,9 @@ COMPANY_TAGLINE   = "Business IT  •  Event Tech  •  Custom Software"
 COMPANY_FOOTER_TAGLINE = "Miteinander statt Führend."
 COMPANY_UST_HINWEIS = "Kleinunternehmer gem. § 19 UStG – Es wird keine Umsatzsteuer berechnet."
 
-BANK_IBAN = "DE94100110012706471170"
-BANK_BIC  = "NTSBDEB1XX"
-BANK_NAME = "N26 Bank AG"
+BANK_IBAN = app_settings.COMPANY_BANK_IBAN.replace(" ", "")
+BANK_BIC  = app_settings.COMPANY_BANK_BIC.replace(" ", "")
+BANK_NAME = app_settings.COMPANY_BANK_NAME
 
 
 def format_eur(value) -> str:
