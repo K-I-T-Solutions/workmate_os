@@ -79,6 +79,12 @@ class Settings(BaseSettings):
     PORTAL_LINK_TTL_MINUTES: int = int(os.getenv("PORTAL_LINK_TTL_MINUTES", "15"))
     PORTAL_SESSION_HOURS: int = int(os.getenv("PORTAL_SESSION_HOURS", "8"))
 
+    # Bankverbindung auf Rechnungen (PDF, EPC-QR, XRechnung).
+    # Kontowechsel nur über .env – kein Code anfassen.
+    COMPANY_BANK_IBAN: str = os.getenv("COMPANY_BANK_IBAN", "DE94100110012706471170")
+    COMPANY_BANK_BIC: str = os.getenv("COMPANY_BANK_BIC", "NTSBDEB1XX")
+    COMPANY_BANK_NAME: str = os.getenv("COMPANY_BANK_NAME", "N26 Bank AG")
+
     model_config = SettingsConfigDict(
         env_file=".env",  # In Docker: /app/.env
         env_file_encoding="utf-8",

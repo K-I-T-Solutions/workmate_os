@@ -24,6 +24,8 @@ from app.modules.backoffice.invoices import models
 # COMPANY INFORMATION (Seller/Issuer)
 # ============================================================================
 
+from app.core.settings.config import settings
+
 COMPANY_NAME = "K.I.T. Solutions"
 COMPANY_VAT_ID = "DE350814347"  # Deutsche Umsatzsteuer-ID
 COMPANY_TAX_NUMBER = "222/156/30361"  # Steuernummer
@@ -33,9 +35,9 @@ COMPANY_CITY = "Koblenz"
 COMPANY_COUNTRY = "DE"
 COMPANY_EMAIL = "info@kit-it-koblenz.de"
 COMPANY_PHONE = "+49 162 2654262"
-COMPANY_IBAN = "DE94100110012706471170"
-COMPANY_BIC = "NTSBDEB1XX"
-COMPANY_BANK_NAME = "N26 Bank"
+COMPANY_IBAN = settings.COMPANY_BANK_IBAN.replace(" ", "")
+COMPANY_BIC = settings.COMPANY_BANK_BIC.replace(" ", "")
+COMPANY_BANK_NAME = settings.COMPANY_BANK_NAME
 
 
 # ============================================================================
